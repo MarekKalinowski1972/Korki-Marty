@@ -1,0 +1,307 @@
+{
+  "format": "korki-lekcja",
+  "wersja": 1,
+  "id": "calki-nieoznaczone",
+  "tytul": "Całki, czyli pochodna na wstecznym",
+  "przedmiot": "Matematyka",
+  "opis": "Od „co to w ogóle jest” do zadania 6 z zestawu przed kolokwium. Każdy krok sprawdzam od razu, więc pomyłki są tanie.",
+  "cel": {
+    "tekst": "Na końcu policzysz to sama:",
+    "wzor": "\\int\\left(\\frac{2x^2+\\sqrt[7]{x^4}}{x^3}+9\\sin x-12e^x+4\\operatorname{tg}x\\right)dx"
+  },
+  "umiejetnosci": [
+    {"id": "def", "nazwa": "Sens całki i stała C", "modul": "m1", "sukces": "Wiesz, czym jest całka, i dopisujesz $+C$ z odruchu."},
+    {"id": "pot", "nazwa": "Reguła potęg", "modul": "m2", "sukces": "Całkujesz potęgi: dodajesz jeden i dzielisz przez nowy wykładnik."},
+    {"id": "lin", "nazwa": "Stałe i sumy", "modul": "m3", "sukces": "Rozbijasz sumy na kawałki, a iloczyny najpierw wymnażasz."},
+    {"id": "prze", "nazwa": "Pierwiastki i ułamki", "modul": "m4", "sukces": "Zamieniasz pierwiastki i ułamki na potęgi, zanim zaczniesz całkować."},
+    {"id": "log", "nazwa": "Logarytm z 1/x", "modul": "m5", "sukces": "Rozpoznajesz $\\frac1x$ i wiesz, że tu wchodzi $\\ln|x|$."},
+    {"id": "trig", "nazwa": "Funkcja e do x, sinus, cosinus", "modul": "m6", "sukces": "Całkujesz $e^x$, sinus i cosinus, ze znakami włącznie."},
+    {"id": "tg", "nazwa": "Tangens i wzór f′/f", "modul": "m7", "sukces": "Radzisz sobie z tangensem i widzisz, kiedy licznik jest pochodną mianownika."},
+    {"id": "kol", "nazwa": "Zadanie z kolokwium", "modul": "m8", "sukces": "Rozkładasz długą całkę na części i składasz wynik z powrotem."}
+  ],
+  "bledy": {
+    "brakC": {"nazwa": "Zgubione + C", "rada": "Pisz $+C$ od razu po znaku równości, zanim policzysz resztę. Wtedy nie ma czego zapomnieć.", "modul": "m1", "um": "def"},
+    "pochodna": {"nazwa": "Pochodna zamiast całki", "rada": "Przed startem powiedz sobie: całka podnosi wykładnik, pochodna obniża.", "modul": "m2", "um": "pot"},
+    "dzielenie": {"nazwa": "Kłopot z dzieleniem przez nowy wykładnik", "rada": "Kolejność jest stała: dodaj jeden, potem podziel przez to, co wyszło.", "modul": "m2", "um": "pot"},
+    "wykladnik": {"nazwa": "Zły nowy wykładnik", "rada": "Dodawaj jedynkę jako ułamek, np. $\\frac12+\\frac22=\\frac32$.", "modul": "m2", "um": "pot"},
+    "wspolczynnik": {"nazwa": "Zły współczynnik", "rada": "Przepisz stałą przed całkę i dopiero na końcu pomnóż. Dzielenie przez ułamek to mnożenie przez odwrotność.", "modul": "m3", "um": "lin"},
+    "iloczyn": {"nazwa": "Całkowanie iloczynu po kawałku", "rada": "Iloczyn najpierw wymnóż, a ułamek podziel na składniki. Całkować osobno wolno tylko składniki sumy.", "modul": "m3", "um": "lin"},
+    "skladnik": {"nazwa": "Zgubiony albo zbędny składnik", "rada": "Policz składniki pod całką i w wyniku. Ma być tyle samo, plus $C$.", "modul": "m3", "um": "lin"},
+    "znak": {"nazwa": "Zły znak", "rada": "Minus wchodzi przy sinusie, tangensie i dzieleniu przez ujemny wykładnik. Te trzy miejsca sprawdzaj dwa razy.", "modul": "m6", "um": "trig"},
+    "logarytm": {"nazwa": "Reguła potęg użyta do 1/x", "rada": "Wykładnik dokładnie $-1$ oznacza logarytm. Każdy inny to zwykła potęga.", "modul": "m5", "um": "log"},
+    "modul": {"nazwa": "Brak modułu w logarytmie", "rada": "Pisz $\\ln|\\ldots|$ zawsze. Zdejmiesz kreski tylko wtedy, gdy środek jest na pewno dodatni.", "modul": "m5", "um": "log"},
+    "przebranie": {"nazwa": "Zamiana na potęgę", "rada": "Stopień pierwiastka idzie na dół ułamka, potęga na górę. Mianownik zmienia znak wykładnika.", "modul": "m4", "um": "prze"},
+    "wykladnicza": {"nazwa": "Funkcja wykładnicza potraktowana jak potęga", "rada": "Sprawdź, gdzie siedzi $x$. W podstawie: reguła potęg. W wykładniku: $e^x$ zostaje sobą.", "modul": "m6", "um": "trig"},
+    "inne": {"nazwa": "Rachunek się rozjechał", "rada": "Zrób test pochodnej na każdym składniku osobno. Zwykle psuje się tylko jeden."}
+  },
+  "moduly": [
+    {
+      "id": "m1",
+      "tytul": "Co to jest całka",
+      "opis": "Cofanie pochodnej i skąd się bierze C",
+      "um": ["def"],
+      "wzory": ["d-pierwotna", "d-nieoznaczona", "d-c"],
+      "skrot": "Całkować znaczy szukać funkcji, której pochodna jest tym, co stoi pod całką. Do wyniku zawsze dopisujesz $+C$.\n$$\\int f(x)\\,dx=F(x)+C,\\quad\\text{gdzie } F'(x)=f(x)$$",
+      "kroki": [
+        {"typ": "info", "tekst": "Licznik w samochodzie pokazuje prędkość, czyli pochodną drogi. Załóżmy, że licznik kilometrów padł i masz tylko zapis prędkości z całej trasy. Da się odtworzyć, ile przejechałaś?\n\nDa się. I to odtwarzanie nazywa się **całkowaniem**.", "dalej": "Brzmi rozsądnie"},
+        {"typ": "widget", "rodzaj": "pole", "tekst": "Trasa nad morze w sierpniu. Najpierw się rozpędzasz, potem poznajesz wszystkich w korku. Przesuń suwak: na górze prędkość, na dole to, co się z niej uzbierało.", "f": "30x-5x^2", "F": "15x^2-5/3 x^3", "od": 0, "do": 6, "start": 2, "osX": "h", "gora": "Prędkość", "goraJ": "km/h", "dol": "Przejechane", "dolJ": "km", "wniosek": "Zamalowane pole na górze to dokładnie liczba na dole. Całka zbiera tempo w całość.", "dalej": "Widzę"},
+        {"typ": "wybor", "min": true, "pytanie": "Która funkcja ma pochodną równą $2x$?", "opcje": [
+          {"t": "$x^2$", "ok": true, "k": "Tak. Właśnie policzyłaś pierwszą całkę, tylko nikt cię nie uprzedził."},
+          {"t": "$2$", "k": "To pochodna z $2x$. Właściwa ulica, tylko pod prąd.", "kod": "pochodna"},
+          {"t": "$x^2+7$", "ok": true, "k": "Też dobrze, i to jest ciekawsza odpowiedź: siódemka znika przy liczeniu pochodnej. Zaraz do niej wrócimy."},
+          {"t": "$2x^2$", "k": "Pochodna z $2x^2$ to $4x$, czyli dwa razy za dużo.", "kod": "wspolczynnik"}
+        ]},
+        {"typ": "info", "min": true, "tekst": "Wiesz, że na konto wpływa 50 zł dziennie. Ile jest na nim po 10 dniach? O 500 zł więcej niż na początku. A ile było na początku? Tego tempo nie zdradza.\n\nTen nieznany stan początkowy to **stała całkowania** $C$. Dlatego $x^2$ i $x^2+7$ są równie dobre, a pełna odpowiedź to cała rodzina:\n$$\\int 2x\\,dx=x^2+C$$", "dalej": "Jasne, dalej"},
+        {"typ": "widget", "rodzaj": "stalaC", "tekst": "Zmieniaj $C$. Krzywa jeździ w górę i w dół, ale jej nachylenie nie drgnie, więc pochodna jest wciąż ta sama.", "F": "x^2", "f": "2x", "od": -2.4, "do": 2.4, "x0": 1, "dalej": "Dalej"},
+        {"typ": "wybor", "pytanie": "Po co w zapisie $\\int 3x^2\\,dx$ jest to $dx$?", "opcje": [
+          {"t": "Mówi, po której zmiennej całkujesz", "ok": true, "k": "Tak. Na razie traktuj je jak kropkę na końcu zdania: samo nic nie robi, ale bez niego zdanie jest niedokończone."},
+          {"t": "Trzeba przez nie pomnożyć wynik", "k": "Nie. W wyniku $dx$ już się nie pojawia, znika razem ze znakiem całki."},
+          {"t": "Po nic, to ozdoba", "k": "Kuszące, ale prowadzący mają na ten temat inne zdanie. Ono coś wskazuje. Co?"}
+        ]},
+        {"typ": "wpisz", "min": true, "pytanie": "Twoja kolej. Znajdź funkcję, której pochodna to $3x^2$. I dopisz to, o czym wszyscy zapominają.", "wzor": "\\int 3x^2\\,dx", "f": "3x^2", "F": "x^3+C", "ok": "Tak. A odruch z $+C$ właśnie oszczędził ci punkt na kolokwium.", "podpowiedzi": ["Przypomnij sobie, ile wynosi pochodna z $x^3$.", "Pochodna z $x^3$ to dokładnie $3x^2$. Zostaje dopisać stałą."], "rozwiazanie": "$(x^3)'=3x^2$, więc $\\int 3x^2\\,dx=x^3+C$."},
+        {"typ": "info", "min": true, "tekst": "Najlepsza wiadomość dnia: każdą całkę możesz sprawdzić sama. Policz pochodną wyniku. Jeśli wyszło to, co stało pod całką, jest dobrze.\n\nNazwijmy to **testem pochodnej**. Dokładnie tak sprawdza cię ta apka, więc nie ma sensu się z nią targować.", "dalej": "Zapamiętane"}
+      ],
+      "test": [
+        {"typ": "wybor", "pytanie": "Dwie osoby policzyły tę samą całkę. Jednej wyszło $x^2+3$, drugiej $x^2-8$. Kto ma rację?", "opcje": [
+          {"t": "Obie, bo różnią się tylko stałą", "ok": true, "k": "Tak. Obie zapisały po jednym członku tej samej rodziny $x^2+C$."},
+          {"t": "Pierwsza", "k": "Policz pochodną jednego i drugiego wyniku. Różnią się?"},
+          {"t": "Druga", "k": "Policz pochodną jednego i drugiego wyniku. Różnią się?"},
+          {"t": "Żadna", "k": "Surowo. Sprawdź pochodne: obie dają $2x$."}
+        ]},
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int 4x^3\\,dx", "f": "4x^3", "F": "x^4+C", "podpowiedzi": ["Jaka funkcja ma pochodną $4x^3$?"], "rozwiazanie": "$(x^4)'=4x^3$, więc wynik to $x^4+C$."}
+      ]
+    },
+    {
+      "id": "m2",
+      "tytul": "Potęgi: dodaj jeden, podziel",
+      "opis": "Jedna reguła, która załatwia pół kolokwium",
+      "um": ["pot"],
+      "wzory": ["w-pot", "w-dx"],
+      "skrot": "Dodaj jeden do wykładnika i podziel przez nowy wykładnik.\n$$\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\neq-1$$",
+      "kroki": [
+        {"typ": "info", "tekst": "Rano zakładasz skarpetki, potem buty. Wieczorem zdejmujesz w odwrotnej kolejności. Kto próbował inaczej, ten wie.\n\nZ potęgami jest tak samo:\n**Pochodna:** pomnóż przez wykładnik, potem odejmij jeden.\n**Całka:** dodaj jeden, potem podziel przez nowy wykładnik.", "dalej": "Skarpetki, buty, jasne"},
+        {"typ": "info", "min": true, "tekst": "Zapisane porządnie:\n$$\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\neq-1$$\nTo zastrzeżenie $n\\neq-1$ na razie odłóż na półkę. Dostanie własny moduł.", "dalej": "Dalej"},
+        {"typ": "wpisz", "tryb": "liczba", "pytanie": "Zróbmy razem $\\int x^4\\,dx$. Jaki będzie nowy wykładnik?", "odp": "5", "ok": "Pięć. Teraz druga połowa reguły.", "pulapki": [{"w": "3", "kod": "pochodna", "m": "Odjęte zamiast dodane. To ruch z pochodnej, całka idzie w górę."}, {"w": "4", "kod": "wykladnik", "m": "To stary wykładnik. Dodaj do niego jeden."}], "podpowiedzi": ["Dodajesz jeden do czwórki. Naprawdę tylko tyle."], "rozwiazanie": "$4+1=5$."},
+        {"typ": "wpisz", "pytanie": "Podziel przez niego i zapisz całość.", "wzor": "\\int x^4\\,dx", "f": "x^4", "F": "x^5/5+C", "ok": "Dodane, podzielone, $C$ na miejscu. Cała filozofia.", "podpowiedzi": ["Wykładnik to $5$ i przez $5$ dzielisz.", "Możesz wpisać x^5/5 albo 1/5 x^5, rozumiem oba zapisy."], "rozwiazanie": "$\\int x^4\\,dx=\\frac{x^5}{5}+C$"},
+        {"typ": "wybor", "min": true, "pytanie": "A ile to $\\int 1\\,dx$?", "opcje": [
+          {"t": "$x+C$", "ok": true, "k": "Tak. $1=x^0$, więc po dodaniu jedynki masz $\\frac{x^1}{1}$, czyli po prostu $x$."},
+          {"t": "$0$", "k": "Zero to pochodna jedynki. Kierunek odwrotny.", "kod": "pochodna"},
+          {"t": "$1+C$", "k": "Test pochodnej: pochodna z $1+C$ to $0$, a miała wyjść jedynka.", "kod": "inne"}
+        ]},
+        {"typ": "blad", "pytanie": "Ktoś policzył to przed tobą i oddał z pewną siebie miną. Wskaż linię, w której pojawia się błąd.", "linie": ["\\int x^6\\,dx", "=\\frac{x^{6+1}}{6}+C", "=\\frac{x^7}{6}+C"], "bledna": 1, "ok": "Tak. Dzielimy przez **nowy** wykładnik, czyli $7$. Szóstka już wyszła z imprezy.", "inne": {"0": "To tylko treść zadania. Jest niewinna.", "2": "Tu błąd już tylko jedzie dalej. Zaczął się wcześniej."}},
+        {"typ": "wpisz", "min": true, "tryb": "rownosc", "pytanie": "Kran cieknie coraz szybciej: po $x$ godzinach w tempie $x^2$ litrów na godzinę. Wiadro na starcie było **puste**. Ile litrów jest w nim po $x$ godzinach?", "odp": "x^3/3", "zC": "Rachunek dobry, ale tu znasz stan początkowy: puste wiadro, więc $C=0$. Zapisz wynik bez $C$.", "ok": "Zgadza się. To jedyna sytuacja, w której $C$ może zniknąć: gdy wiesz, ile było na początku.", "podpowiedzi": ["Zcałkuj tempo $x^2$.", "Wychodzi $\\frac{x^3}{3}+C$. Podstaw $x=0$: ile musi wynosić $C$, żeby wiadro było puste?"], "pulapki": [{"w": "2x", "kod": "pochodna", "m": "To pochodna tempa. Pytanie jest o to, ile się uzbierało, czyli o całkę."}, {"w": "x^3", "kod": "dzielenie", "m": "Wykładnik dobry, brakuje dzielenia przez $3$."}], "rozwiazanie": "$\\int x^2\\,dx=\\frac{x^3}{3}+C$. Dla $x=0$ wiadro jest puste, więc $C=0$ i zostaje $\\frac{x^3}{3}$."}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int x^7\\,dx", "f": "x^7", "F": "x^8/8+C", "podpowiedzi": ["Nowy wykładnik to $8$."], "rozwiazanie": "$\\frac{x^8}{8}+C$"},
+        {"typ": "wpisz", "pytanie": "Reguła nie boi się dużych liczb.", "wzor": "\\int x^{99}\\,dx", "f": "x^99", "F": "x^100/100+C", "ok": "Wygląda groźnie, liczy się w dwie sekundy.", "podpowiedzi": ["Dziewięćdziesiąt dziewięć plus jeden. Wierzę w ciebie."], "rozwiazanie": "$\\frac{x^{100}}{100}+C$"}
+      ]
+    },
+    {
+      "id": "m3",
+      "tytul": "Stałe i sumy",
+      "opis": "Co wolno rozbijać, a czego pod żadnym pozorem",
+      "um": ["lin"],
+      "wzory": ["z-lin", "z-nie"],
+      "skrot": "Stałą wynosisz przed całkę, a sumę liczysz po kawałku. Iloczynu tak nie wolno.\n$$\\int\\left(a f(x)+b g(x)\\right)dx=a\\int f(x)\\,dx+b\\int g(x)\\,dx$$",
+      "kroki": [
+        {"typ": "info", "tekst": "Rachunek w knajpie: pizza, dwie lemoniady, tiramisu na spółkę. Możesz podliczyć całość naraz albo każdą pozycję osobno i dodać. Suma wychodzi ta sama, a przy podziale jest mniej awantur.\n\nCałki lubią dokładnie to samo.", "dalej": "Dzielimy rachunek"},
+        {"typ": "info", "min": true, "tekst": "Sumę wolno rozbić na składniki, a stałą wynieść przed całkę:\n$$\\int\\left(a f(x)+b g(x)\\right)dx=a\\int f(x)\\,dx+b\\int g(x)\\,dx$$\nStała jest jak bagaż podręczny: leci z tobą przez całe zadanie i nic się z nią nie dzieje.", "dalej": "Dalej"},
+        {"typ": "wpisz", "pytanie": "Szóstka stoi z boku i czeka, aż skończysz z potęgą.", "wzor": "\\int 6x^2\\,dx", "f": "6x^2", "F": "2x^3+C", "ok": "Tak: $6\\cdot\\frac{x^3}{3}=2x^3$.", "podpowiedzi": ["Najpierw samo $\\int x^2\\,dx=\\frac{x^3}{3}$.", "Teraz pomnóż przez szóstkę i skróć."], "rozwiazanie": "$6\\cdot\\frac{x^3}{3}+C=2x^3+C$"},
+        {"typ": "wybor", "min": true, "pytanie": "Czy wolno zrobić tak: $\\int x\\cdot x\\,dx=\\int x\\,dx\\cdot\\int x\\,dx$?", "opcje": [
+          {"t": "Nie", "ok": true, "k": "Nie wolno. Po lewej wychodzi $\\frac{x^3}{3}$, po prawej $\\frac{x^2}{2}\\cdot\\frac{x^2}{2}=\\frac{x^4}{4}$. Iloczyn najpierw wymnażasz, dopiero potem całkujesz."},
+          {"t": "Tak, skoro sumę wolno", "k": "Byłoby miło. Policz obie strony: lewa to całka z $x^2$, a prawa daje czwartą potęgę.", "kod": "iloczyn"}
+        ]},
+        {"typ": "wpisz", "min": true, "pytanie": "Trzy składniki, trzy małe całki, jedno $C$ na wszystkich.", "wzor": "\\int\\left(4x^3-6x+5\\right)dx", "f": "4x^3-6x+5", "F": "x^4-3x^2+5x+C", "ok": "Zgadza się. I jedno $C$ wystarczy, bo trzy nieznane stałe dodane do siebie to nadal jedna nieznana stała.", "podpowiedzi": ["Każdy składnik osobno: $4x^3$, potem $-6x$, potem $5$.", "$\\int 5\\,dx=5x$, bo piątka to $5x^0$."], "rozwiazanie": "$4\\cdot\\frac{x^4}{4}-6\\cdot\\frac{x^2}{2}+5x+C=x^4-3x^2+5x+C$"},
+        {"typ": "wpisz", "min": true, "pytanie": "Iloczyn, więc najpierw porządki. Możesz wpisać linijkę pośrednią, sprawdzę ją osobno, a dopiero potem wynik.", "wzor": "\\int x(x+2)\\,dx", "f": "x(x+2)", "rozpisane": "x^2+2x", "F": "x^3/3+x^2+C", "pulapki": [{"w": "x^2/2 * (x^2/2+2x)", "kod": "iloczyn", "m": "Scałkowane czynniki osobno i pomnożone. Tego nie wolno: najpierw wymnóż nawias."}], "podpowiedzi": ["Wymnóż nawias: $x\\cdot x+x\\cdot 2$.", "Zostaje $\\int(x^2+2x)\\,dx$."], "rozwiazanie": "$\\int(x^2+2x)\\,dx=\\frac{x^3}{3}+x^2+C$"}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int\\left(3x^2-8x+1\\right)dx", "f": "3x^2-8x+1", "F": "x^3-4x^2+x+C", "podpowiedzi": ["Składnik po składniku, jedynka też się liczy."], "rozwiazanie": "$x^3-4x^2+x+C$"},
+        {"typ": "wpisz", "pytanie": "I jeszcze raz, z iloczynem.", "wzor": "\\int 2x(5x^3-1)\\,dx", "f": "2x(5x^3-1)", "rozpisane": "10x^4-2x", "F": "2x^5-x^2+C", "podpowiedzi": ["Najpierw wymnóż: $10x^4-2x$."], "rozwiazanie": "$\\int(10x^4-2x)\\,dx=2x^5-x^2+C$"}
+      ]
+    },
+    {
+      "id": "m4",
+      "tytul": "Pierwiastki i ułamki",
+      "opis": "Potęgi w przebraniu i jak je rozpoznać",
+      "um": ["prze"],
+      "wzory": ["p-pierw", "p-ujemna", "p-dziel", "p-rozbij"],
+      "skrot": "Najpierw zamień na potęgę, potem stosuj regułę. Ułamek ze wspólnym mianownikiem podziel na składniki.\n$$\\sqrt[n]{x^m}=x^{\\frac mn}\\qquad\\frac{1}{x^n}=x^{-n}\\qquad\\frac{a+b}{c}=\\frac ac+\\frac bc$$",
+      "kroki": [
+        {"typ": "info", "tekst": "Reguła potęg działa tylko na potęgi. Dobra wiadomość: pierwiastki i ułamki to też potęgi, po prostu przyszły w przebraniu. Zanim zaczniesz całkować, sprawdź im dokumenty.", "dalej": "Poproszę o dowód"},
+        {"typ": "info", "min": true, "tekst": "Dwa przebrania, które musisz rozpoznawać:\n$$\\sqrt[n]{x^m}=x^{\\frac mn}\\qquad\\frac{1}{x^n}=x^{-n}$$\nStopień pierwiastka ląduje na dole ułamka. Przeniesienie z mianownika na górę zmienia znak wykładnika.", "dalej": "Dalej"},
+        {"typ": "dopasuj", "pytanie": "Połącz przebranie z tym, co jest pod spodem.", "kod": "przebranie", "pary": [["$\\sqrt{x}$", "$x^{\\frac12}$"], ["$\\sqrt[3]{x^2}$", "$x^{\\frac23}$"], ["$\\frac{1}{x^3}$", "$x^{-3}$"], ["$\\frac{1}{\\sqrt x}$", "$x^{-\\frac12}$"]], "ok": "Wszyscy zdemaskowani."},
+        {"typ": "wpisz", "min": true, "tryb": "rownosc", "pytanie": "Zapisz jako jedną potęgę. Ułamkowy wykładnik weź w nawias, np. x^(2/3).", "wzor": "\\sqrt[7]{x^4}", "odp": "x^(4/7)", "bez": ["pierw"], "kod": "przebranie", "ok": "Tak. Zapamiętaj go, wróci w finale.", "pulapki": [{"w": "x^(7/4)", "kod": "przebranie", "m": "Odwrotnie: stopień pierwiastka ($7$) idzie na dół, a potęga ($4$) na górę."}, {"w": "x^(-4/7)", "kod": "przebranie", "m": "Minus byłby, gdyby pierwiastek siedział w mianowniku. Tu stoi spokojnie na górze."}, {"w": "x^28", "kod": "przebranie", "m": "Wykładników się tu nie mnoży. Pierwiastek siódmego stopnia **dzieli** wykładnik przez $7$."}], "podpowiedzi": ["Potęga na górę, stopień pierwiastka na dół."], "rozwiazanie": "$\\sqrt[7]{x^4}=x^{\\frac47}$"},
+        {"typ": "wpisz", "min": true, "pytanie": "Teraz pełny ruch: przebierz, dodaj jeden, podziel.", "wzor": "\\int\\sqrt{x}\\,dx", "f": "√(x)", "F": "2/3 x^(3/2)+C", "ok": "Tak. Dzielenie przez $\\frac32$ zamieniło się w mnożenie przez $\\frac23$ i nikomu nic się nie stało.", "podpowiedzi": ["$\\sqrt x=x^{\\frac12}$", "$\\frac12+1=\\frac32$", "Dzielenie przez $\\frac32$ to mnożenie przez $\\frac23$."], "rozwiazanie": "$\\int x^{\\frac12}dx=\\frac{x^{3/2}}{3/2}+C=\\frac23x^{\\frac32}+C$"},
+        {"typ": "wpisz", "pytanie": "Uwaga na znak, tu lubi się obrócić.", "wzor": "\\int\\frac{1}{x^2}\\,dx", "f": "1/x^2", "F": "-1/x+C", "ok": "Tak. $x^{-2}$ przechodzi w $\\frac{x^{-1}}{-1}$, czyli $-\\frac1x$.", "pulapki": [{"w": "ln|x^2|", "kod": "logarytm", "m": "Logarytm jest zarezerwowany dla $\\frac1x$. Tu wykładnik to $-2$, więc działa zwykła reguła potęg."}, {"w": "-1/3 x^(-3)", "kod": "wykladnik", "m": "Od $-2$ odjęte jeden zamiast dodane: $-2+1=-1$, a nie $-3$."}], "podpowiedzi": ["$\\frac{1}{x^2}=x^{-2}$", "$-2+1=-1$ i przez to dzielisz."], "rozwiazanie": "$\\int x^{-2}dx=\\frac{x^{-1}}{-1}+C=-\\frac1x+C$"},
+        {"typ": "info", "min": true, "tekst": "Drugi trik to podział rachunku przy wspólnym stoliku. Mianownik rozlicza się z każdym składnikiem licznika osobno:\n$$\\frac{a+b}{c}=\\frac ac+\\frac bc$$\nW drugą stronę to nie działa: $\\frac{c}{a+b}$ **nie** rozpada się na dwa ułamki. Nigdy, nawet jak bardzo ładnie poprosisz.", "dalej": "Zrozumiałam"},
+        {"typ": "wpisz", "tryb": "rownosc", "pytanie": "Rozdziel i uprość, żeby nie został żaden ułamek.", "wzor": "\\frac{x^5+3x^2}{x^2}", "odp": "x^3+3", "bez": ["ulamek"], "skladniki": 2, "kod": "przebranie", "ok": "Z potwora zrobiły się dwa grzeczne składniki.", "pulapki": [{"w": "x^5+3", "kod": "przebranie", "m": "Mianownik obsłużył tylko drugi składnik. Pierwszy też musi zapłacić swoją część."}, {"w": "x^3+3x^2", "kod": "przebranie", "m": "Mianownik obsłużył tylko pierwszy składnik. Drugi też musi zapłacić swoją część."}], "podpowiedzi": ["$\\frac{x^5}{x^2}+\\frac{3x^2}{x^2}$", "Przy dzieleniu potęg wykładniki się odejmuje."], "rozwiazanie": "$\\frac{x^5}{x^2}+\\frac{3x^2}{x^2}=x^3+3$"},
+        {"typ": "wpisz", "min": true, "tryb": "liczba", "pytanie": "Jaki będzie wykładnik?", "wzor": "\\frac{x^{\\frac47}}{x^3}=x^{\\,?}", "odp": "-17/7", "kod": "przebranie", "ok": "Brzydki, ale prawdziwy. Wykładnik nie musi być ładny, ma być dobry.", "pulapki": [{"w": "25/7", "kod": "przebranie", "m": "To suma wykładników, czyli mnożenie potęg. Przy dzieleniu odejmujesz."}, {"w": "4/21", "kod": "przebranie", "m": "Podzielone wykładniki. Dzielisz potęgi, a wykładniki **odejmujesz**: $\\frac47-3$."}, {"w": "1/7", "kod": "przebranie", "m": "Od czwórki odjęta trójka, ale to są siódme części. $3=\\frac{21}{7}$."}], "podpowiedzi": ["Przy dzieleniu potęg wykładniki się odejmuje: $\\frac47-3$.", "$3=\\frac{21}{7}$"], "rozwiazanie": "$\\frac47-\\frac{21}{7}=-\\frac{17}{7}$"},
+        {"typ": "wpisz", "min": true, "pytanie": "Wszystko naraz: rozdziel, przebierz, scałkuj. Linijki pośrednie mile widziane.", "wzor": "\\int\\frac{x^3+\\sqrt x}{x}\\,dx", "f": "(x^3+√(x))/x", "rozpisane": "x^2+x^(-1/2)", "F": "x^3/3+2√(x)+C", "ok": "Bardzo czysto. To był najtrudniejszy ruch w całym zadaniu z kolokwium.", "podpowiedzi": ["$\\frac{x^3}{x}+\\frac{x^{1/2}}{x}$", "Zostaje $x^2+x^{-\\frac12}$.", "$-\\frac12+1=\\frac12$, a dzielenie przez $\\frac12$ to mnożenie przez $2$."], "rozwiazanie": "$\\int\\left(x^2+x^{-\\frac12}\\right)dx=\\frac{x^3}{3}+2\\sqrt x+C$"}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int\\sqrt[3]{x}\\,dx", "f": "√[3](x)", "F": "3/4 x^(4/3)+C", "podpowiedzi": ["$\\sqrt[3]x=x^{\\frac13}$"], "rozwiazanie": "$\\frac{x^{4/3}}{4/3}+C=\\frac34x^{\\frac43}+C$"},
+        {"typ": "wpisz", "pytanie": "Najpierw podziel.", "wzor": "\\int\\frac{x^4+1}{x^2}\\,dx", "f": "(x^4+1)/x^2", "rozpisane": "x^2+x^(-2)", "F": "x^3/3-1/x+C", "podpowiedzi": ["$x^2+x^{-2}$"], "rozwiazanie": "$\\int(x^2+x^{-2})\\,dx=\\frac{x^3}{3}-\\frac1x+C$"}
+      ]
+    },
+    {
+      "id": "m5",
+      "tytul": "Wyjątek: 1/x",
+      "opis": "Gdy reguła potęg dzieli przez zero",
+      "um": ["log"],
+      "wzory": ["w-log"],
+      "skrot": "Wykładnik $-1$ to jedyny gość, którego reguła potęg nie wpuszcza. Zamiast niej:\n$$\\int\\frac1x\\,dx=\\ln|x|+C$$",
+      "kroki": [
+        {"typ": "info", "tekst": "Spróbujmy po staremu. $\\frac1x=x^{-1}$, dodaję jeden, mam $x^0$, dzielę przez... zero. W matematyce to odpowiednik dymu spod maski: zjeżdżamy na pobocze i szukamy innego wzoru.", "dalej": "Zjeżdżam"},
+        {"typ": "info", "min": true, "tekst": "Ten wzór brzmi:\n$$\\int\\frac1x\\,dx=\\ln|x|+C$$\nKreski modułu są po to, żeby działał także dla ujemnych $x$. Logarytm z liczby ujemnej nie istnieje, a funkcja $\\frac1x$ po lewej stronie zera ma się dobrze.", "dalej": "Dalej"},
+        {"typ": "widget", "rodzaj": "pole", "tekst": "Nauka gry na gitarze. Pierwsze godziny dają ogromny skok, setna prawie nic. W takim uproszczonym modelu tempo postępów spada jak $\\frac1x$, a umiejętność rośnie jak $\\ln x$: bez końca, tylko coraz leniwiej.", "f": "1/x", "F": "ln|x|", "od": 1, "do": 10, "start": 3, "osX": "h", "gora": "Tempo postępów", "goraJ": "", "dol": "Uzbierana umiejętność", "dolJ": "", "wniosek": "Między 1 a 2 godziną uzbierało się tyle samo co między 5 a 10. Tak działa logarytm.", "dalej": "Smutne, ale prawdziwe"},
+        {"typ": "wpisz", "min": true, "pytanie": "Stała, jak zawsze, czeka z boku.", "wzor": "\\int\\frac2x\\,dx", "f": "2/x", "F": "2ln|x|+C", "ok": "Tak, z kreskami włącznie. To pierwszy kawałek zadania z kolokwium, już go masz.", "podpowiedzi": ["$\\frac2x=2\\cdot\\frac1x$", "Klawisz ln|x| wstawi moduł za ciebie."], "rozwiazanie": "$2\\int\\frac1x\\,dx=2\\ln|x|+C$"},
+        {"typ": "wybor", "min": true, "pytanie": "W której z tych całek logarytm się **nie** pojawi?", "opcje": [
+          {"t": "$\\int\\frac{1}{x^2}\\,dx$", "ok": true, "k": "Dobrze. $x^{-2}$ to zwykła potęga. Logarytm jest tylko dla wykładnika równego dokładnie $-1$."},
+          {"t": "$\\int\\frac{3}{x}\\,dx$", "k": "Tu się pojawi: trójka wychodzi przed całkę i zostaje $\\frac1x$.", "kod": "logarytm"},
+          {"t": "$\\int\\frac{1}{5x}\\,dx$", "k": "Tu też: $\\frac{1}{5x}=\\frac15\\cdot\\frac1x$.", "kod": "logarytm"}
+        ]},
+        {"typ": "wpisz", "min": true, "pytanie": "Połącz to z podziałem rachunku z poprzedniego modułu.", "wzor": "\\int\\frac{x^2+4}{x}\\,dx", "f": "(x^2+4)/x", "rozpisane": "x+4/x", "F": "x^2/2+4ln|x|+C", "ok": "Potęga dostała regułę potęg, wyjątek dostał logarytm. Każdemu według potrzeb.", "podpowiedzi": ["$\\frac{x^2}{x}+\\frac4x$", "$\\int x\\,dx=\\frac{x^2}{2}$"], "rozwiazanie": "$\\int\\left(x+\\frac4x\\right)dx=\\frac{x^2}{2}+4\\ln|x|+C$"}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int\\frac{5}{x}\\,dx", "f": "5/x", "F": "5ln|x|+C", "podpowiedzi": ["Wykładnik $-1$, więc..."], "rozwiazanie": "$5\\ln|x|+C$"},
+        {"typ": "wpisz", "pytanie": "Jeden składnik jest wyjątkiem, drugi nie.", "wzor": "\\int\\frac{2x^2+3}{x^3}\\,dx", "f": "(2x^2+3)/x^3", "rozpisane": "2/x+3x^(-3)", "F": "2ln|x|-3/2 x^(-2)+C", "podpowiedzi": ["$\\frac2x+3x^{-3}$", "$-3+1=-2$"], "rozwiazanie": "$2\\ln|x|+3\\cdot\\frac{x^{-2}}{-2}+C=2\\ln|x|-\\frac{3}{2x^2}+C$"}
+      ]
+    },
+    {
+      "id": "m6",
+      "tytul": "Funkcja e do x, sinus i cosinus",
+      "opis": "Jeden wzór za darmo, dwa z pułapką na znak",
+      "um": ["trig"],
+      "wzory": ["w-exp", "w-sin", "w-cos"],
+      "skrot": "$$\\int e^x\\,dx=e^x+C$$\n$$\\int\\sin x\\,dx=-\\cos x+C\\qquad\\int\\cos x\\,dx=\\sin x+C$$\nMinus jest przy sinusie.",
+      "kroki": [
+        {"typ": "info", "tekst": "Kubek po kawie zostawiony na weekend. Im więcej w nim bakterii, tym szybciej ich przybywa, bo każda dokłada się do interesu. Dopóki starcza jedzenia, tempo wzrostu jest proporcjonalne do tego, co już urosło. Funkcja, która się tak zachowuje, to $e^x$.", "dalej": "Idę umyć kubek"},
+        {"typ": "info", "min": true, "tekst": "Skoro $e^x$ jest swoją własną pochodną, to jest też swoją własną całką:\n$$\\int e^x\\,dx=e^x+C$$\nTeflon. Najłatwiejsze punkty na kolokwium, o ile nie potraktujesz tego jak potęgi.", "dalej": "Dalej"},
+        {"typ": "wpisz", "min": true, "pytanie": "Nie kombinuj.", "wzor": "\\int 12e^x\\,dx", "f": "12e^x", "F": "12e^x+C", "ok": "Tak. Nic się nie stało i o to chodziło.", "pulapki": [{"w": "12e^(x+1)/(x+1)", "kod": "wykladnicza", "m": "Reguła potęg jest dla $x$ w podstawie. Tu $x$ siedzi w wykładniku, więc nic nie dodajesz i przez nic nie dzielisz."}, {"w": "12e^(x+1)", "kod": "wykladnicza", "m": "Jedynkę dodajemy tylko wtedy, gdy $x$ jest w podstawie. Tu wykładnik zostaje bez zmian."}, {"w": "12x*e^(x-1)", "kod": "wykladnicza", "m": "To ruch z pochodnej potęgi. $e^x$ potęgą nie jest i nie zmienia się wcale."}], "podpowiedzi": ["Dwunastka czeka z boku, a $e^x$ zostaje sobą."], "rozwiazanie": "$12e^x+C$"},
+        {"typ": "widget", "rodzaj": "cykl", "tekst": "Sinus i cosinus kręcą się w kółko. Pochodna idzie zgodnie z ruchem wskazówek zegara, całka cofa. Poklikaj, aż przestanie zaskakiwać.", "punkty": ["\\sin x", "\\cos x", "-\\sin x", "-\\cos x"], "przod": "Pochodna", "tyl": "Całka", "dalej": "Przestało"},
+        {"typ": "dopasuj", "min": true, "pytanie": "Połącz całkę z wynikiem. Stałą $C$ dopisuję tym razem w pamięci, żeby było ciaśniej.", "kod": "znak", "pary": [["$\\int\\sin x\\,dx$", "$-\\cos x$"], ["$\\int\\cos x\\,dx$", "$\\sin x$"], ["$\\int(-\\sin x)\\,dx$", "$\\cos x$"], ["$\\int e^x\\,dx$", "$e^x$"]], "ok": "Komplet. Najczęściej gubi się pierwszy minus, więc pilnuj właśnie jego."},
+        {"typ": "info", "tekst": "Długość dnia faluje w ciągu roku mniej więcej jak sinus. Około przesilenia prawie stoi w miejscu, a najszybciej zmienia się w okolicach równonocy, więc **tempo** zmian faluje jak cosinus.\n\nCałka z tempa oddaje długość dnia: z cosinusa wraca sinus.", "dalej": "Czyli będzie jaśniej"},
+        {"typ": "wpisz", "min": true, "pytanie": "Pilnuj znaku.", "wzor": "\\int 9\\sin x\\,dx", "f": "9sin x", "F": "-9cos x+C", "ok": "Tak, z minusem. Kolejny kawałek kolokwium odhaczony.", "pulapki": [{"w": "9cos x", "kod": "znak", "m": "Zgubiony minus. $(\\cos x)'=-\\sin x$, więc całka z sinusa potrzebuje minusa, żeby to odkręcić."}], "podpowiedzi": ["Jaka funkcja ma pochodną $\\sin x$? Sprawdź $-\\cos x$."], "rozwiazanie": "$-9\\cos x+C$, bo $(-9\\cos x)'=9\\sin x$."},
+        {"typ": "wpisz", "min": true, "pytanie": "Oba naraz.", "wzor": "\\int\\left(3\\cos x-2e^x\\right)dx", "f": "3cos x-2e^x", "F": "3sin x-2e^x+C", "ok": "Dobrze. Tu minus przy sinusie nie był potrzebny i nie dałaś się nabrać.", "podpowiedzi": ["Całka z cosinusa jest bez niespodzianek.", "$-2e^x$ zostaje, jak stoi."], "rozwiazanie": "$3\\sin x-2e^x+C$"}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int\\left(5\\sin x+e^x\\right)dx", "f": "5sin x+e^x", "F": "-5cos x+e^x+C", "podpowiedzi": ["Przy sinusie wchodzi minus."], "rozwiazanie": "$-5\\cos x+e^x+C$"},
+        {"typ": "wpisz", "pytanie": "I odwrotnie.", "wzor": "\\int\\left(4\\cos x-7\\sin x\\right)dx", "f": "4cos x-7sin x", "F": "4sin x+7cos x+C", "podpowiedzi": ["Minus razy minus."], "rozwiazanie": "$4\\sin x-7\\cdot(-\\cos x)+C=4\\sin x+7\\cos x+C$"}
+      ]
+    },
+    {
+      "id": "m7",
+      "tytul": "Tangens, czyli sprytny licznik",
+      "opis": "Gdy licznik jest pochodną mianownika",
+      "um": ["tg"],
+      "wzory": ["z-ff", "w-tg"],
+      "skrot": "Jeśli licznik jest pochodną mianownika, wychodzi logarytm mianownika. Stąd wzór na tangens.\n$$\\int\\frac{f'(x)}{f(x)}\\,dx=\\ln|f(x)|+C\\qquad\\int\\operatorname{tg}x\\,dx=-\\ln|\\cos x|+C$$",
+      "kroki": [
+        {"typ": "info", "tekst": "Kiedy patrzysz na hodowlę bakterii, samo „przybył milion” niewiele mówi. Milion przy dwóch milionach to sensacja, przy miliardzie to szum. Dlatego liczy się przyrost **w stosunku do tego, co już jest**, czyli $\\frac{N'}{N}$. Mikrobiolodzy nazywają to właściwą szybkością wzrostu.\n\nCałka z tego ilorazu to $\\ln N$. Stąd wzrost bakterii rysuje się w skali logarytmicznej.", "dalej": "To się przyda"},
+        {"typ": "info", "min": true, "tekst": "Ogólnie: jeśli w liczniku stoi pochodna mianownika, wynik jest natychmiastowy.\n$$\\int\\frac{f'(x)}{f(x)}\\,dx=\\ln|f(x)|+C$$\nZnasz już najprostszy przypadek: $f(x)=x$ i całka z $\\frac1x$.", "dalej": "Dalej"},
+        {"typ": "wybor", "min": true, "pytanie": "Pochodna mianownika to $2x$, a to akurat stoi w liczniku. Ile wynosi $\\int\\frac{2x}{x^2+1}\\,dx$?", "opcje": [
+          {"t": "$\\ln(x^2+1)+C$", "ok": true, "k": "Tak. Kreski modułu można tu pominąć, bo $x^2+1$ jest zawsze dodatnie."},
+          {"t": "$2x\\ln(x^2+1)+C$", "k": "Licznik został już zużyty jako pochodna mianownika. Drugi raz się nie pojawia.", "kod": "inne"},
+          {"t": "$\\frac{x^2}{\\frac{x^3}{3}+x}+C$", "k": "Licznik i mianownik całkowane osobno. Tego nie wolno, tak samo jak przy iloczynie.", "kod": "iloczyn"}
+        ]},
+        {"typ": "info", "min": true, "tekst": "A teraz tangens:\n$$\\operatorname{tg}x=\\frac{\\sin x}{\\cos x}$$\nPochodna mianownika to $-\\sin x$. W liczniku stoi $\\sin x$. Zgadza się wszystko oprócz minusa, a minus można dopisać przed całką:\n$$\\int\\operatorname{tg}x\\,dx=-\\int\\frac{-\\sin x}{\\cos x}\\,dx$$", "dalej": "Widzę, co się święci"},
+        {"typ": "wpisz", "min": true, "pytanie": "Dokończ: licznik jest już pochodną mianownika.", "wzor": "\\int\\operatorname{tg}x\\,dx=-\\int\\frac{-\\sin x}{\\cos x}\\,dx", "f": "tg x", "F": "-ln|cos x|+C", "ok": "Tak. Wzór, który większość osób wkuwa, ty właśnie wyprowadziłaś.", "pulapki": [{"w": "ln|sin x|", "kod": "inne", "m": "Logarytm bierzemy z **mianownika**, a w tangensie na dole stoi cosinus. $\\ln|\\sin x|$ to całka z cotangensa."}, {"w": "1/cos^2 x", "kod": "pochodna", "m": "To pochodna tangensa. Potrzebujemy ruchu w drugą stronę."}, {"w": "ln|cos x|", "kod": "znak", "m": "Prawie. Minus, który dopisaliśmy przed całką, musi zostać w wyniku."}], "podpowiedzi": ["Użyj wzoru $\\int\\frac{f'}{f}=\\ln|f|$ dla $f(x)=\\cos x$.", "Nie zgub minusa sprzed całki."], "rozwiazanie": "$-\\ln|\\cos x|+C$"},
+        {"typ": "wpisz", "min": true, "pytanie": "Ostatni brakujący kawałek kolokwium.", "wzor": "\\int 4\\operatorname{tg}x\\,dx", "f": "4tg x", "F": "-4ln|cos x|+C", "ok": "Masz już wszystkie części. Zostało je złożyć.", "podpowiedzi": ["Czwórka czeka z boku, reszta jak przed chwilą."], "rozwiazanie": "$-4\\ln|\\cos x|+C$"}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Oblicz.", "wzor": "\\int\\frac{3x^2}{x^3+5}\\,dx", "f": "3x^2/(x^3+5)", "F": "ln|x^3+5|+C", "podpowiedzi": ["Policz pochodną mianownika."], "rozwiazanie": "$(x^3+5)'=3x^2$, więc wynik to $\\ln|x^3+5|+C$."},
+        {"typ": "wpisz", "pytanie": "Policz minusy.", "wzor": "\\int\\left(-2\\operatorname{tg}x\\right)dx", "f": "-2tg x", "F": "2ln|cos x|+C", "podpowiedzi": ["Minus razy minus."], "rozwiazanie": "$-2\\cdot\\left(-\\ln|\\cos x|\\right)+C=2\\ln|\\cos x|+C$"}
+      ]
+    },
+    {
+      "id": "m8",
+      "tytul": "Zadanie 6 z kolokwium",
+      "opis": "Wszystko, co umiesz, w jednej całce",
+      "um": ["kol"],
+      "wzory": ["p-rozbij", "w-pot", "w-log", "w-sin", "w-exp", "w-tg"],
+      "skrot": "Rozbij na części, każdą policz osobno, złóż z jednym $C$ na końcu.",
+      "kroki": [
+        {"typ": "info", "min": true, "tekst": "Oto ono. Wygląda groźnie głównie dlatego, że ktoś napisał wszystko naraz.\n$$\\int\\left(\\frac{2x^2+\\sqrt[7]{x^4}}{x^3}+9\\sin x-12e^x+4\\operatorname{tg}x\\right)dx$$", "dalej": "Rozbieramy"},
+        {"typ": "wybor", "pytanie": "Od czego zaczynasz?", "opcje": [
+          {"t": "Rozbijam na osobne całki, składnik po składniku", "ok": true, "k": "Tak. Kilka małych problemów zamiast jednego dużego."},
+          {"t": "Całkuję licznik i mianownik ułamka osobno", "k": "To najdroższy błąd w tym zadaniu. Ułamek trzeba najpierw podzielić na składniki.", "kod": "iloczyn"},
+          {"t": "Od rezygnacji", "k": "Zrozumiałe, ale mało wydajne. Każdy z tych kawałków już dziś liczyłaś."}
+        ]},
+        {"typ": "wpisz", "min": true, "tryb": "rownosc", "pytanie": "Najpierw ułamek. Zapisz go jako sumę dwóch składników, bez pierwiastka.", "wzor": "\\frac{2x^2+\\sqrt[7]{x^4}}{x^3}", "odp": "2/x+x^(-17/7)", "bez": ["pierw"], "skladniki": 2, "um": ["prze", "kol"], "kod": "przebranie", "ok": "Najgorsze za tobą. Teraz to już tylko wzory.", "pulapki": [{"w": "2/x+x^(4/7)", "kod": "przebranie", "m": "Drugi składnik też trzeba podzielić przez $x^3$."}, {"w": "2/x+x^(-3/7)", "kod": "przebranie", "m": "Pierwszy składnik dobry. W drugim odejmij pełne $3$, czyli $\\frac{21}{7}$."}, {"w": "2/x+x^(-5/4)", "kod": "przebranie", "m": "Pierwszy składnik dobry. W drugim $\\sqrt[7]{x^4}=x^{\\frac47}$, a nie $x^{\\frac74}$."}, {"w": "2x+x^(-17/7)", "kod": "przebranie", "m": "Drugi składnik świetny. W pierwszym $\\frac{x^2}{x^3}$ to $\\frac1x$, a nie $x$."}], "podpowiedzi": ["$\\frac{2x^2}{x^3}+\\frac{x^{4/7}}{x^3}$", "Pierwszy skraca się do $\\frac2x$. W drugim odejmij wykładniki.", "$\\frac47-3=-\\frac{17}7$"], "rozwiazanie": "$\\frac2x+x^{-\\frac{17}7}$"},
+        {"typ": "wpisz", "id": "cz1", "pytanie": "Część pierwsza.", "wzor": "\\int\\frac2x\\,dx", "f": "2/x", "F": "2ln|x|+C", "um": ["log", "kol"], "ok": "Jedna z głowy.", "podpowiedzi": ["Wykładnik $-1$, czyli wyjątek."], "rozwiazanie": "$2\\ln|x|+C$"},
+        {"typ": "wpisz", "id": "cz2", "min": true, "pytanie": "Część druga, ta z brzydkim wykładnikiem. Reguła jest ta sama co zawsze.", "wzor": "\\int x^{-\\frac{17}{7}}\\,dx", "f": "x^(-17/7)", "F": "-7/10 x^(-10/7)+C", "um": ["pot", "kol"], "ok": "Tak. Jeśli wyszło ci to za pierwszym razem, należy się herbata.", "podpowiedzi": ["$-\\frac{17}7+\\frac77=-\\frac{10}7$", "Dzielenie przez $-\\frac{10}7$ to mnożenie przez $-\\frac7{10}$."], "rozwiazanie": "$\\frac{x^{-10/7}}{-10/7}+C=-\\frac7{10}x^{-\\frac{10}7}+C$"},
+        {"typ": "wpisz", "id": "cz3", "pytanie": "Część trzecia, dwa składniki naraz.", "wzor": "\\int\\left(9\\sin x-12e^x\\right)dx", "f": "9sin x-12e^x", "F": "-9cos x-12e^x+C", "um": ["trig", "kol"], "ok": "Oba znaki na miejscu.", "podpowiedzi": ["Sinus daje minus cosinus.", "$e^x$ się nie zmienia."], "rozwiazanie": "$-9\\cos x-12e^x+C$"},
+        {"typ": "wpisz", "id": "cz4", "pytanie": "Część czwarta.", "wzor": "\\int 4\\operatorname{tg}x\\,dx", "f": "4tg x", "F": "-4ln|cos x|+C", "um": ["tg", "kol"], "ok": "Komplet części. Teraz montaż.", "podpowiedzi": ["$\\int\\operatorname{tg}x\\,dx=-\\ln|\\cos x|+C$"], "rozwiazanie": "$-4\\ln|\\cos x|+C$"},
+        {"typ": "wpisz", "min": true, "pytanie": "Złóż wszystko w jedną odpowiedź. Jedno $C$ na całość. Swoje poprzednie wyniki możesz wstawić jednym dotknięciem.", "wzor": "\\int\\left(\\frac{2x^2+\\sqrt[7]{x^4}}{x^3}+9\\sin x-12e^x+4\\operatorname{tg}x\\right)dx", "f": "(2x^2+√[7](x^4))/x^3+9sin x-12e^x+4tg x", "rozpisane": "2/x+x^(-17/7)+9sin x-12e^x+4tg x", "F": "2ln|x|-7/10 x^(-10/7)-9cos x-12e^x-4ln|cos x|+C", "klocki": ["cz1", "cz2", "cz3", "cz4"], "ok": "To jest dokładnie odpowiedź z klucza do zestawu. Zadanie 6 zrobione.", "podpowiedzi": ["Przepisz cztery części po kolei i dopisz jedno $C$.", "Pięć składników: logarytm, potęga, cosinus, $e^x$ i logarytm z cosinusa."], "rozwiazanie": "$2\\ln|x|-\\frac7{10}x^{-\\frac{10}7}-9\\cos x-12e^x-4\\ln|\\cos x|+C$"}
+      ],
+      "test": [
+        {"typ": "wpisz", "pytanie": "Całe zadanie naraz, jak na kolokwium. Linijki pośrednie możesz wpisywać, sprawdzę je po drodze.", "wzor": "\\int\\left(\\frac{2x^2+\\sqrt[7]{x^4}}{x^3}+9\\sin x-12e^x+4\\operatorname{tg}x\\right)dx", "f": "(2x^2+√[7](x^4))/x^3+9sin x-12e^x+4tg x", "rozpisane": "2/x+x^(-17/7)+9sin x-12e^x+4tg x", "F": "2ln|x|-7/10 x^(-10/7)-9cos x-12e^x-4ln|cos x|+C", "um": ["kol", "prze", "log", "trig", "tg"], "ok": "Całość, bez rozbierania na raty. To jest odpowiedź z klucza.", "podpowiedzi": ["Zacznij od ułamka: $\\frac2x+x^{-\\frac{17}7}$.", "$-\\frac{17}7+1=-\\frac{10}7$"], "rozwiazanie": "$2\\ln|x|-\\frac7{10}x^{-\\frac{10}7}-9\\cos x-12e^x-4\\ln|\\cos x|+C$"}
+      ]
+    },
+    {
+      "id": "m9",
+      "typ": "trening",
+      "tytul": "Teraz sama",
+      "opis": "Zadania bez prowadzenia za rękę, trzy poziomy",
+      "um": [],
+      "wzory": ["z-lin", "p-rozbij", "w-pot", "w-log", "w-exp", "w-sin", "w-cos", "w-tg"],
+      "wstep": "Koniec prowadzenia za rękę. Wpisujesz wynik, ja sprawdzam. Możesz też iść linijka po linijce: rozpoznam, że przekształcasz, i powiem, czy na razie się zgadza.",
+      "zadania": [
+        {"poziom": 1, "um": ["pot", "lin"], "pytanie": "Na rozgrzewkę.", "wzor": "\\int\\left(6x^2-4x+3\\right)dx", "f": "6x^2-4x+3", "F": "2x^3-2x^2+3x+C", "podpowiedzi": ["Trzy składniki, trzy małe całki."], "rozwiazanie": "$2x^3-2x^2+3x+C$"},
+        {"poziom": 1, "um": ["log"], "pytanie": "Zwykła potęga czy wyjątek?", "wzor": "\\int\\frac7x\\,dx", "f": "7/x", "F": "7ln|x|+C", "podpowiedzi": ["Wykładnik wynosi $-1$."], "rozwiazanie": "$7\\ln|x|+C$"},
+        {"poziom": 1, "um": ["trig"], "pytanie": "Drożdże rosną w tempie $e^x$, a wahania temperatury dokładają $\\cos x$. Ile uzbierało się razem?", "wzor": "\\int\\left(e^x+\\cos x\\right)dx", "f": "e^x+cos x", "F": "e^x+sin x+C", "podpowiedzi": ["Całka z cosinusa jest bez minusa."], "rozwiazanie": "$e^x+\\sin x+C$"},
+        {"poziom": 1, "um": ["prze"], "pytanie": "Sprawdź dokumenty pierwiastkowi.", "wzor": "\\int 5\\sqrt x\\,dx", "f": "5√(x)", "F": "10/3 x^(3/2)+C", "podpowiedzi": ["$5x^{\\frac12}$", "$5\\cdot\\frac23$"], "rozwiazanie": "$5\\cdot\\frac23x^{\\frac32}+C=\\frac{10}3x^{\\frac32}+C$"},
+        {"poziom": 1, "um": ["trig", "lin"], "pytanie": "Dwa składniki, w jednym czai się znak.", "wzor": "\\int\\left(8\\sin x-1\\right)dx", "f": "8sin x-1", "F": "-8cos x-x+C", "podpowiedzi": ["$\\int 1\\,dx=x$"], "rozwiazanie": "$-8\\cos x-x+C$"},
+        {"poziom": 1, "um": ["tg"], "pytanie": "Jeden wzór i stała.", "wzor": "\\int 6\\operatorname{tg}x\\,dx", "f": "6tg x", "F": "-6ln|cos x|+C", "podpowiedzi": ["Tangens to $\\frac{\\sin x}{\\cos x}$, więc logarytm z cosinusa."], "rozwiazanie": "$-6\\ln|\\cos x|+C$"},
+        {"poziom": 2, "um": ["prze", "pot"], "pytanie": "Mianownik chce się rozliczyć z każdym osobno.", "wzor": "\\int\\frac{x^2+1}{\\sqrt x}\\,dx", "f": "(x^2+1)/√(x)", "rozpisane": "x^(3/2)+x^(-1/2)", "F": "2/5 x^(5/2)+2√(x)+C", "podpowiedzi": ["$2-\\frac12=\\frac32$", "$x^{\\frac32}+x^{-\\frac12}$"], "rozwiazanie": "$\\int\\left(x^{\\frac32}+x^{-\\frac12}\\right)dx=\\frac25x^{\\frac52}+2\\sqrt x+C$"},
+        {"poziom": 2, "um": ["lin", "pot"], "pytanie": "Kwadrat to też iloczyn.", "wzor": "\\int(x-3)^2\\,dx", "f": "(x-3)^2", "rozpisane": "x^2-6x+9", "F": "x^3/3-3x^2+9x+C", "ok": "Tak. Jeśli wyszło ci $\\frac{(x-3)^3}{3}+C$, to też dobrze: różni się tylko stałą.", "podpowiedzi": ["$x^2-6x+9$"], "rozwiazanie": "$\\frac{x^3}3-3x^2+9x+C$"},
+        {"poziom": 2, "um": ["log", "pot"], "pytanie": "Jeden składnik jest wyjątkiem, drugi tylko udaje.", "wzor": "\\int\\left(\\frac4{x^3}-\\frac1x\\right)dx", "f": "4/x^3-1/x", "F": "-2/x^2-ln|x|+C", "podpowiedzi": ["$4x^{-3}$, potem $-3+1=-2$."], "rozwiazanie": "$4\\cdot\\frac{x^{-2}}{-2}-\\ln|x|+C=-\\frac2{x^2}-\\ln|x|+C$"},
+        {"poziom": 2, "um": ["prze", "trig"], "pytanie": "Pierwiastek i fala.", "wzor": "\\int\\left(\\sqrt[3]{x^2}+2\\cos x\\right)dx", "f": "√[3](x^2)+2cos x", "F": "3/5 x^(5/3)+2sin x+C", "podpowiedzi": ["$x^{\\frac23}$, potem $\\frac23+1=\\frac53$."], "rozwiazanie": "$\\frac35x^{\\frac53}+2\\sin x+C$"},
+        {"poziom": 2, "um": ["tg", "trig"], "pytanie": "Dwa wzory, zero rachunków.", "wzor": "\\int\\left(3\\operatorname{tg}x-e^x\\right)dx", "f": "3tg x-e^x", "F": "-3ln|cos x|-e^x+C", "podpowiedzi": ["Całka z tangensa ma minus z przodu."], "rozwiazanie": "$-3\\ln|\\cos x|-e^x+C$"},
+        {"poziom": 2, "um": ["prze", "pot"], "pytanie": "Uwaga na znak przy drugim składniku.", "wzor": "\\int\\frac{x^3-6\\sqrt x}{x^2}\\,dx", "f": "(x^3-6√(x))/x^2", "rozpisane": "x-6x^(-3/2)", "F": "x^2/2+12x^(-1/2)+C", "podpowiedzi": ["$\\frac12-2=-\\frac32$", "$-6$ podzielone przez $-\\frac12$ to $12$."], "rozwiazanie": "$\\int\\left(x-6x^{-\\frac32}\\right)dx=\\frac{x^2}2+\\frac{12}{\\sqrt x}+C$"},
+        {"poziom": 3, "um": ["kol", "prze", "log"], "pytanie": "Poziom kolokwium: sam ułamek.", "wzor": "\\int\\frac{3x^4-\\sqrt[3]x}{x^5}\\,dx", "f": "(3x^4-√[3](x))/x^5", "rozpisane": "3/x-x^(-14/3)", "F": "3ln|x|+3/11 x^(-11/3)+C", "podpowiedzi": ["$\\frac3x-x^{\\frac13-5}$", "$\\frac13-5=-\\frac{14}3$, a po dodaniu jedynki $-\\frac{11}3$."], "rozwiazanie": "$3\\ln|x|-\\frac{x^{-11/3}}{-11/3}+C=3\\ln|x|+\\frac3{11}x^{-\\frac{11}3}+C$"},
+        {"poziom": 3, "um": ["tg", "trig", "kol"], "pytanie": "Zerknij na licznik i mianownik, zanim zaczniesz.", "wzor": "\\int\\left(\\frac{2x}{x^2+4}-7\\sin x\\right)dx", "f": "2x/(x^2+4)-7sin x", "F": "ln(x^2+4)+7cos x+C", "podpowiedzi": ["Pochodna mianownika to $2x$."], "rozwiazanie": "$\\ln(x^2+4)+7\\cos x+C$"},
+        {"poziom": 3, "um": ["lin", "prze", "log", "kol"], "pytanie": "Najpierw wymnóż, potem podziel, potem całkuj.", "wzor": "\\int\\frac{\\left(x+\\sqrt x\\right)^2}{x^2}\\,dx", "f": "(x+√(x))^2/x^2", "rozpisane": "1+2x^(-1/2)+1/x", "F": "x+4√(x)+ln|x|+C", "podpowiedzi": ["$(x+\\sqrt x)^2=x^2+2x\\sqrt x+x$", "Po podzieleniu: $1+2x^{-\\frac12}+\\frac1x$."], "rozwiazanie": "$\\int\\left(1+2x^{-\\frac12}+\\frac1x\\right)dx=x+4\\sqrt x+\\ln|x|+C$"},
+        {"poziom": 3, "um": ["kol", "prze", "log", "trig", "tg"], "pytanie": "Bliźniak zadania 6, z innymi liczbami. Jeśli to zrobisz, kolokwium nie ma czym cię zaskoczyć w całkach tego typu.", "wzor": "\\int\\left(\\frac{4x^2+\\sqrt[5]{x^3}}{x^3}+2\\cos x-3e^x+5\\operatorname{tg}x\\right)dx", "f": "(4x^2+√[5](x^3))/x^3+2cos x-3e^x+5tg x", "rozpisane": "4/x+x^(-12/5)+2cos x-3e^x+5tg x", "F": "4ln|x|-5/7 x^(-7/5)+2sin x-3e^x-5ln|cos x|+C", "ok": "Bliźniak pokonany. Możesz iść na to kolokwium z podniesioną głową.", "podpowiedzi": ["$\\frac4x+x^{\\frac35-3}$", "$\\frac35-3=-\\frac{12}5$, a po dodaniu jedynki $-\\frac75$."], "rozwiazanie": "$4\\ln|x|-\\frac57x^{-\\frac75}+2\\sin x-3e^x-5\\ln|\\cos x|+C$"}
+      ]
+    }
+  ],
+  "sciaga": [
+    {"dzial": "Definicje", "wpisy": [
+      {"id": "d-pierwotna", "nazwa": "Funkcja pierwotna", "wzor": "F'(x)=f(x)", "opis": "Funkcja $F$, której pochodna daje $f$. Na przykład $x^2$ jest funkcją pierwotną dla $2x$."},
+      {"id": "d-nieoznaczona", "nazwa": "Całka nieoznaczona", "wzor": "\\int f(x)\\,dx=F(x)+C", "opis": "Zbiór wszystkich funkcji pierwotnych dla $f$. Dlatego w wyniku jest $+C$: opisuje całą rodzinę naraz."},
+      {"id": "d-c", "nazwa": "Stała całkowania C", "wzor": "(F(x)+C)'=f(x)", "opis": "Dowolna liczba. Pochodna ją gubi, więc całka nie wie, ile wynosiła. Znika tylko wtedy, gdy znasz wartość początkową."},
+      {"id": "d-podcalkowa", "nazwa": "Funkcja podcałkowa", "wzor": "\\int\\underbrace{f(x)}_{\\text{ta}}\\,dx", "opis": "To, co stoi między znakiem całki a $dx$."},
+      {"id": "d-dx", "nazwa": "Symbol dx", "wzor": "dx", "opis": "Mówi, że zmienną jest $x$. Wszystkie inne litery traktujesz jak liczby. W wyniku już go nie ma."}
+    ]},
+    {"dzial": "Zasady", "wpisy": [
+      {"id": "z-test", "nazwa": "Test pochodnej", "wzor": "\\left(\\text{wynik}\\right)'=\\text{funkcja podcałkowa}", "opis": "Policz pochodną wyniku. Jeśli wróciła funkcja spod całki, jest dobrze. Działa zawsze, także na kolokwium."},
+      {"id": "z-lin", "nazwa": "Stała i suma", "wzor": "\\int\\left(af+bg\\right)dx=a\\int f\\,dx+b\\int g\\,dx", "opis": "Stałą wynosisz przed całkę, sumę i różnicę liczysz po składniku. Na końcu jedno $C$."},
+      {"id": "z-nie", "nazwa": "Czego nie wolno", "wzor": "\\int f\\cdot g\\,dx\\neq\\int f\\,dx\\cdot\\int g\\,dx\\qquad\\int\\frac fg\\,dx\\neq\\frac{\\int f\\,dx}{\\int g\\,dx}", "opis": "Iloczynu i ilorazu nie całkuje się po kawałku. Najpierw wymnóż albo podziel na składniki."},
+      {"id": "z-ff", "nazwa": "Licznik jest pochodną mianownika", "wzor": "\\int\\frac{f'(x)}{f(x)}\\,dx=\\ln|f(x)|+C", "opis": "Na przykład $\\int\\frac{2x}{x^2+1}\\,dx=\\ln(x^2+1)+C$."}
+    ]},
+    {"dzial": "Wzory", "wpisy": [
+      {"id": "w-dx", "nazwa": "Z jedynki", "wzor": "\\int 1\\,dx=x+C", "opis": "Ogólniej $\\int a\\,dx=ax+C$."},
+      {"id": "w-pot", "nazwa": "Reguła potęg", "wzor": "\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C,\\quad n\\neq-1", "opis": "Dodaj jeden, podziel przez nowy wykładnik. Działa też dla wykładników ujemnych i ułamkowych."},
+      {"id": "w-log", "nazwa": "Wyjątek 1/x", "wzor": "\\int\\frac1x\\,dx=\\ln|x|+C", "opis": "Tylko dla wykładnika równego dokładnie $-1$. Pamiętaj o module."},
+      {"id": "w-exp", "nazwa": "Funkcja e do x", "wzor": "\\int e^x\\,dx=e^x+C", "opis": "Nic się nie zmienia. To nie jest reguła potęg."},
+      {"id": "w-sin", "nazwa": "Sinus", "wzor": "\\int\\sin x\\,dx=-\\cos x+C", "opis": "Z minusem."},
+      {"id": "w-cos", "nazwa": "Cosinus", "wzor": "\\int\\cos x\\,dx=\\sin x+C", "opis": "Bez minusa."},
+      {"id": "w-tg", "nazwa": "Tangens", "wzor": "\\int\\operatorname{tg}x\\,dx=-\\ln|\\cos x|+C", "opis": "Bierze się ze wzoru na $\\frac{f'}f$ dla $f=\\cos x$."}
+    ]},
+    {"dzial": "Zanim zaczniesz całkować", "wpisy": [
+      {"id": "p-pierw", "nazwa": "Pierwiastek na potęgę", "wzor": "\\sqrt[n]{x^m}=x^{\\frac mn}", "opis": "Potęga na górę, stopień pierwiastka na dół. $\\sqrt[7]{x^4}=x^{\\frac47}$"},
+      {"id": "p-ujemna", "nazwa": "Mianownik na górę", "wzor": "\\frac1{x^n}=x^{-n}", "opis": "Przeniesienie zmienia znak wykładnika. $\\frac1{\\sqrt x}=x^{-\\frac12}$"},
+      {"id": "p-dziel", "nazwa": "Dzielenie potęg", "wzor": "\\frac{x^a}{x^b}=x^{a-b}", "opis": "Wykładniki się odejmuje. $\\frac47-3=\\frac47-\\frac{21}7=-\\frac{17}7$"},
+      {"id": "p-rozbij", "nazwa": "Rozbicie ułamka", "wzor": "\\frac{a+b}c=\\frac ac+\\frac bc", "opis": "Tylko suma w liczniku. Suma w mianowniku się nie rozbija."}
+    ]},
+    {"dzial": "Na zapas", "opis": "Tych wzorów nie ma w lekcji ani w zadaniu 6, ale stoją w większości tablic.", "wpisy": [
+      {"id": "n-ax", "nazwa": "Dowolna podstawa", "wzor": "\\int a^x\\,dx=\\frac{a^x}{\\ln a}+C", "opis": "Dla $a>0$ i $a\\neq1$."},
+      {"id": "n-ctg", "nazwa": "Cotangens", "wzor": "\\int\\operatorname{ctg}x\\,dx=\\ln|\\sin x|+C", "opis": "Jak tangens, tylko bez minusa."},
+      {"id": "n-cos2", "nazwa": "Jeden przez cosinus kwadrat", "wzor": "\\int\\frac{dx}{\\cos^2x}=\\operatorname{tg}x+C", "opis": "Odwrócona pochodna tangensa."},
+      {"id": "n-sin2", "nazwa": "Jeden przez sinus kwadrat", "wzor": "\\int\\frac{dx}{\\sin^2x}=-\\operatorname{ctg}x+C", "opis": "Odwrócona pochodna cotangensa."},
+      {"id": "n-arctg", "nazwa": "Arcus tangens", "wzor": "\\int\\frac{dx}{1+x^2}=\\operatorname{arctg}x+C", "opis": "Suma w mianowniku, której nie da się rozbić."},
+      {"id": "n-arcsin", "nazwa": "Arcus sinus", "wzor": "\\int\\frac{dx}{\\sqrt{1-x^2}}=\\arcsin x+C", "opis": "Dla $x$ między $-1$ a $1$."}
+    ]}
+  ]
+}
